@@ -1,0 +1,162 @@
+@font-face { font-family: Anton; src: url(./Anton.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Inter Site'; src: url(./Inter.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+
+.site {
+  --ink: #2b0b00;
+  --orange: #ff6000; /* the brightest logo orange that white titles stay readable on */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(420px, 44%);
+  background: var(--orange);
+  color: var(--ink);
+  font: 500 clamp(18px, 1.45vw, 22px) / 1.5 'Inter Site', system-ui, sans-serif;
+}
+html:has(.site) { scroll-behavior: smooth; }
+.site main { --gutter: clamp(32px, 5vw, 96px); }
+.site header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 88px;
+  padding-inline: var(--gutter) 32px;
+  background: var(--orange);
+}
+.site nav { display: flex; gap: 4px; font-size: 16px; }
+.site nav a { padding: 8px clamp(8px, .9vw, 14px); border-radius: 99px; text-decoration: none; white-space: nowrap; }
+.site nav a:hover { background: rgb(255 255 255 / .25); }
+.site nav a[aria-current] { background: #fff; }
+.site .brand {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font: 400 32px / 1 Anton, Impact, sans-serif;
+  text-decoration: none;
+}
+.site section {
+  min-height: 100vh;
+  padding-top: 88px;
+  display: flex;
+  flex-direction: column;
+}
+.site section:first-of-type { margin-top: -88px; }
+.site .story { margin-block: auto; padding: 16px 32px 24px var(--gutter); }
+.site h1, .site h2 {
+  margin: 0 0 24px;
+  max-width: 9em;
+  font: 400 clamp(52px, min(7.4vw, 12.4vh), 140px) / 1.04 Anton, Impact, sans-serif;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.site :is(h1, h2) b { font-weight: inherit; color: #fff; }
+.site p { margin: 0 0 12px; max-width: 32em; }
+.site a { color: inherit; font-weight: 700; text-underline-offset: 4px; }
+.site a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+.eyes { display: inline-flex; gap: .3em; transition: transform .15s ease-out; transform: translate(calc(var(--look-x, .6) * var(--shy, 1) * .55em), calc(var(--look-y, .1) * var(--shy, 1) * .4em)); }
+.brand .eyes { margin-left: 8px; font-size: .8em; }
+.eyes i { width: .62em; height: 1.1em; border-radius: 1em; background: #fff; animation: blink 3.4s calc(var(--i, 0) * -.83s) infinite; }
+@keyframes blink { 0%, 38%, 44%, 86%, 92%, 98%, 100% { scale: 1 1; } 41%, 89%, 95% { scale: 1 .08; } }
+
+/* The five roomies stand on the line under every section and act it out */
+.scene {
+  display: flex;
+  align-items: flex-end;
+  gap: .16em;
+  padding: .75em 32px 0 var(--gutter);
+  border-bottom: 5px solid var(--ink);
+  font-size: clamp(72px, min(14vh, 7.6vw), 150px);
+  line-height: 1;
+}
+.roomie { position: relative; flex: 0 1 1em; }
+.roomie .body {
+  display: grid;
+  justify-items: center;
+  height: calc(var(--height) * 1em);
+  padding-top: .26em;
+  border-radius: .5em .5em 0 0;
+  background: var(--color);
+  transform-origin: bottom;
+}
+.roomie .eyes { height: max-content; font-size: .34em; }
+.roomie:hover .body { animation: hop .5s; }
+@keyframes hop {
+  0%, 100% { transform: none; }
+  20% { transform: scale(1.08, .88); }
+  55% { transform: translateY(-.3em) scale(.95, 1.06); }
+  85% { transform: scale(1.06, .92); }
+}
+
+/* Sticker labels, white edge and all */
+.say {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  z-index: 1;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 0 var(--ink);
+  font: 700 clamp(14px, 1.15vw, 18px) / 1 'Inter Site', system-ui, sans-serif;
+  white-space: nowrap;
+  translate: -50%;
+  rotate: calc((var(--i) - 2) * 2.5deg);
+}
+.scene-home .body { animation: breathe 2.6s calc(var(--i) * -.5s) ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scaleY(1.05); } }
+
+/* Four have paid. The fifth shrinks and looks away from your cursor. */
+.scene-bills .say { animation: stamp 6s calc(var(--i) * .35s) both infinite; }
+@keyframes stamp { 0% { scale: 0; } 5% { scale: 1.25; } 9%, 92% { scale: 1; } 98%, 100% { scale: 0; } }
+.scene-bills .roomie:first-child { --shy: -1; --height: .9; }
+.scene-bills .roomie:first-child .body { animation: nervous .28s linear infinite; }
+@keyframes nervous { 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+
+/* The turn, and the broom, go down the line. Ten seconds a round, two each. */
+.scene-chores :is(.say, .broom) { opacity: 0; animation: turn 10s calc(var(--i) * 2s - 10s) infinite; }
+.scene-chores .body { animation: sweep-body 10s calc(var(--i) * 2s - 10s) infinite; }
+.broom { position: absolute; bottom: 0; right: -.24em; z-index: 1; width: .5em; transform-origin: 50% 10%; }
+.scene-chores .broom { animation-name: turn, sweep; animation-duration: 10s, .5s; animation-delay: calc(var(--i) * 2s - 10s), 0s; animation-iteration-count: infinite; animation-timing-function: linear, ease-in-out; animation-direction: normal, alternate; }
+@keyframes turn { 0%, 19% { opacity: 1; } 20%, 100% { opacity: 0; } }
+@keyframes sweep { from { rotate: 16deg; } to { rotate: -16deg; } }
+@keyframes sweep-body { 0%, 20%, 100% { transform: none; } 3% { transform: translateY(-.22em); } 6%, 12%, 18% { transform: rotate(-3deg); } 9%, 15% { transform: rotate(3deg); } }
+
+.scene-chat .say { transform-origin: 50% 130%; animation: stamp 6s calc(var(--i) * .7s) both infinite; }
+.scene-chat .say::after { content: ''; position: absolute; top: 100%; left: 50%; margin-left: -7px; border: 7px solid transparent; border-top-color: #fff; border-bottom: 0; filter: drop-shadow(0 3px 0 var(--ink)); }
+.scene-chat .body { animation: hop 6s calc(var(--i) * .7s) infinite; animation-name: chatter; }
+@keyframes chatter { 0%, 12%, 100% { transform: none; } 4% { transform: translateY(-.14em) scale(.96, 1.04); } 8% { transform: scale(1.05, .94); } }
+
+/* A wave goodbye, down the line */
+.scene-phone .body { animation: wave 2.4s calc(var(--i) * .16s) infinite; }
+@keyframes wave { 0%, 45%, 100% { transform: none; } 8% { transform: scale(1.07, .88); } 22% { transform: translateY(-.32em) scale(.95, 1.05); } 36% { transform: scale(1.05, .94); } }
+
+.scan { display: flex; align-items: center; gap: 28px; margin-bottom: 24px; }
+.scan p { margin: 0; max-width: 20em; }
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: #fff;
+}
+.hint { display: flex; align-items: flex-end; gap: 14px; }
+.hint svg { flex: none; width: 45px; height: 60px; margin-bottom: -10px; overflow: visible; fill: none; stroke: var(--orange); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; animation: point 1.2s ease-in-out infinite alternate; }
+@keyframes point { to { transform: translateY(8px); } }
+.hint strong { display: block; font: 400 34px / 1.15 Anton, Impact, sans-serif; text-transform: uppercase; }
+.hint span { display: block; font-size: 17px; animation: task .4s ease-out; }
+@keyframes task { from { opacity: 0; transform: translateY(8px); } }
+.phone { transform-origin: 0 0; background: #160600; border-radius: 60px; box-shadow: 0 40px 80px -20px rgb(90 20 0 / .55); }
+.phone iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 48px; background: #f6f7fa; }
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.site) { scroll-behavior: auto; }
+  .site, .site * { animation: none !important; transition: none !important; }
+  .scene-chores .roomie:first-child :is(.say, .broom) { opacity: 1; }
+}
