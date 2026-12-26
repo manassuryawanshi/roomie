@@ -14,7 +14,7 @@ const LINES = {
   home: ROOMIES.map((r) => r.name),
   bills: ['Who, me?', 'Paid', 'Paid', 'Paid', 'Paid'],
   chores: ROOMIES.map(() => 'My turn'),
-  chat: ['Hmm…', 'Biryani', 'Biryani', 'Biryani', 'Pizza!'],
+  chat: ['Hmm…', 'Hungry!', 'Biryani', 'Biryani', 'Zzz…'],
   phone: ['Scan', 'the', 'code,', 'say', 'hi!']
 };
 
@@ -22,7 +22,7 @@ export function Eyes() {
   return <span className="eyes"><i /><i /></span>;
 }
 
-function Broom() {
+export function Broom() {
   return (
     <svg className="broom" viewBox="0 0 60 160">
       <path d="M30 6v92" stroke="#fff" strokeWidth="9" strokeLinecap="round" />

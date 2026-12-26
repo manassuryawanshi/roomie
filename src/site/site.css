@@ -1,6 +1,9 @@
 @font-face { font-family: Anton; src: url(./Anton.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: 'Inter Site'; src: url(./Inter.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
 
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { -webkit-font-smoothing: antialiased; }
+
 .site {
   --ink: #2b0b00;
   --orange: #ff6000; /* the brightest logo orange that white titles stay readable on */
@@ -28,10 +31,12 @@ html:has(.site) { scroll-behavior: smooth; }
 .site nav a { padding: 8px clamp(8px, .9vw, 14px); border-radius: 99px; text-decoration: none; white-space: nowrap; }
 .site nav a:hover { background: rgb(255 255 255 / .25); }
 .site nav a[aria-current] { background: #fff; }
+.site nav .real, .site nav .real:hover { margin-left: 8px; background: var(--ink); color: #fff; }
+@media (max-width: 1140px) { .site nav a:not(.real) { display: none; } }
 .site .brand {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 8px;
   font: 400 32px / 1 Anton, Impact, sans-serif;
   text-decoration: none;
 }
@@ -56,7 +61,6 @@ html:has(.site) { scroll-behavior: smooth; }
 .site a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 
 .eyes { display: inline-flex; gap: .3em; transition: transform .15s ease-out; transform: translate(calc(var(--look-x, .6) * var(--shy, 1) * .55em), calc(var(--look-y, .1) * var(--shy, 1) * .4em)); }
-.brand .eyes { margin-left: 8px; font-size: .8em; }
 .eyes i { width: .62em; height: 1.1em; border-radius: 1em; background: #fff; animation: blink 3.4s calc(var(--i, 0) * -.83s) infinite; }
 @keyframes blink { 0%, 38%, 44%, 86%, 92%, 98%, 100% { scale: 1 1; } 41%, 89%, 95% { scale: 1 .08; } }
 

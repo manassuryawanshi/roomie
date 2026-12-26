@@ -1,62 +1,61 @@
 import React, { useEffect, useRef, useState } from 'react';
 import QRCode from 'qrcode';
-import Roomies, { Eyes } from './Roomies.jsx';
+import Roomies from './Roomies.jsx';
+import { REAL_APP } from '../links.js';
 import './site.css';
 
 const PHONE = { width: 390, height: 844, bezel: 12 };
-const LIVE_URL = 'https://b-202.vercel.app/';
 
 // Reading a section opens the matching screen (`tab`) on the phone beside it. `task` is what to press there.
 const SECTIONS = [
   {
     id: 'home',
-    tab: 'dashboard',
-    task: 'Press Done on your bathroom turn.',
+    tab: 'today',
+    task: 'It’s your turn to clean. Press Done.',
     title: <>Five flatmates. <b>One app.</b></>,
     text: [
-      'I built ROOMIE for my own flat. It kept the bills, the cleaning turns and the group chat in one place, and we used it on our phones.',
-      'The phone beside this is a working copy with made-up flatmates.'
+      'I built ROOMIE for my own flat, then made it again for yours. Rent, bills and cleaning turns stay in one place that everyone can see.',
+      'The phone beside this works. Its flat and flatmates are made up.'
     ]
   },
   {
     id: 'bills',
     menu: 'Bills',
-    tab: 'bills',
-    task: 'Scroll to Electricity and press Mark Paid.',
+    tab: 'money',
+    task: 'Press Add on Gas and type 1000.',
     title: <>Who still <b>hasn’t paid?</b></>,
     text: [
       'Every bill shows who has paid and who hasn’t. Shares don’t have to be equal, because rooms aren’t.',
-      'Click Pay QR on a bill to get a UPI code with your share already filled in.'
+      'Electricity changes every month, so ROOMIE asks one person for the amount and splits it. A UPI code with the amount filled in does the rest.'
     ]
   },
   {
     id: 'chores',
-    menu: 'Chores',
-    tab: 'chores',
-    task: 'Press Mark as Cleaned to pass the turn on.',
+    menu: 'Turns',
+    tab: 'turns',
+    task: 'Press I’ve done it to pass the turn on.',
     title: <>Whose turn <b>is it?</b></>,
     text: [
-      'Each bathroom and balcony has its own rota. Mark one as cleaned and the turn passes to the next person.',
-      'The leaderboard settles the argument about who does the most.'
+      'The bathroom, the bins and the balcony each have their own line. Do your turn and it passes to the next person.',
+      'Everyone sees who is next, so nobody has to ask.'
     ]
   },
   {
     id: 'chat',
-    menu: 'Chat',
-    tab: 'messages',
-    task: 'Vote in the poll. Kabir hasn’t decided yet.',
+    menu: 'Votes',
+    tab: 'today',
+    task: 'Scroll to Questions and vote on dinner.',
     title: <>What’s for <b>dinner?</b></>,
     text: [
-      'The flat talks and votes in one chat. Start a poll, or vote in the one that’s already open.',
-      'Someone late with the rent? The orange megaphone on the home screen sends a nudge to one person or to everyone.'
+      'Ask the flat, give a few answers and let everyone vote.',
+      'Someone late with the rent? Press Nudge someone. It’s easier than saying it in the kitchen.'
     ]
   },
   {
     id: 'phone',
-    menu: 'Get it',
-    tab: 'dashboard',
-    task: 'Nudge a flatmate with the megaphone.',
-    title: <>Take it <b>with you.</b></>
+    tab: 'flat',
+    task: 'Press Invite flatmates to see how they join.',
+    title: <>Now try it with <b>your flat.</b></>
   }
 ];
 
@@ -115,7 +114,7 @@ export default function Site() {
   }, []);
 
   useEffect(() => {
-    QRCode.toString(LIVE_URL, { type: 'svg', margin: 0, color: { dark: '#2b0b00', light: '#0000' } })
+    QRCode.toString(REAL_APP, { type: 'svg', margin: 0, color: { dark: '#2b0b00', light: '#0000' } })
       .then((svg) => setQr(`data:image/svg+xml,${encodeURIComponent(svg)}`));
   }, []);
 
@@ -123,11 +122,12 @@ export default function Site() {
     <div className="site" ref={page}>
       <main>
         <header>
-          <a className="brand" href="#home"><Eyes />ROOMIE</a>
+          <a className="brand" href="#home"><img src={`${import.meta.env.BASE_URL}roomie.svg`} alt="" width="64" height="64" />ROOMIE</a>
           <nav>
             {SECTIONS.filter((section) => section.menu).map(({ id, menu }) => (
               <a key={id} href={`#${id}`} aria-current={current.id === id ? 'true' : undefined}>{menu}</a>
             ))}
+            <a className="real" href="#phone">Use it with your flat</a>
           </nav>
         </header>
         {SECTIONS.map(({ id, title, text }, i) => {
@@ -140,9 +140,10 @@ export default function Site() {
                 {!text && (
                   <>
                     <div className="scan">
-                      {qr && <img src={qr} alt="QR code that opens the ROOMIE demo" width="148" height="148" />}
-                      <p>Scan this to open the demo on your phone. It’s a web app, so you can add it to your home screen like any other.</p>
+                      {qr && <img src={qr} alt="QR code that opens ROOMIE" width="148" height="148" />}
+                      <p>Scan this with your phone and sign in with Google. Start your flat, then send its code to your flatmates. It’s free.</p>
                     </div>
+                    <p><a href={REAL_APP}>Open ROOMIE on this computer</a></p>
                     <p>
                       Designed and built by Manas Suryawanshi. <a href="https://manassuryawanshi.vercel.app/">See the rest of my work</a>
                     </p>
